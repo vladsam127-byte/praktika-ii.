@@ -12,6 +12,7 @@ function clean(value, max = 1000) {
 
 export async function onRequestPost({ request, env }) {
   let body;
+
   try {
     body = await request.json();
   } catch {
@@ -26,15 +27,8 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Заполните имя и контакт для связи." }, 400);
   }
 
-  const missing = [
-    "TELEGRAM_BOT_TOKEN",
-    "TELEGRAM_CHAT_ID",
-    "RESEND_API_KEY",
-    "LEAD_EMAIL",
-  ].filter((key) => !env[key]);
-
-  if (missing.length) {
-    return json({ error: "Приём заявок пока не настроен. Проверьте переменные Cloudflare." }, 500);
+  if (!env.RESEND_API_KEY || !env.LEAD_EMAIL) {
+    return json({ error: "Не настроены почтовые параметры Cloudflare." }, 500);
   }
 
   const message = [
@@ -44,38 +38,29 @@ export async function onRequestPost({ request, env }) {
     `Направление: ${track}`,
   ].join("\n");
 
-  const telegramRequest = fetch(
-    `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`,
-    {
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: message }),
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: "Практика ИИ <onboarding@resend.dev>",
+        to: [env.LEAD_EMAIL],
+        subject: "Новая заявка с сайта Практика ИИ",
+        text: message,
+      }),
+    });
+
+    if (!response.ok) {
+      console.error("Resend error:", response.status, await response.text());
+      return json({ error: "Не удалось отправить письмо. Проверьте настройки почты." }, 502);
     }
-  ).then(async (response) => {
-    const result = await response.json().catch(() => ({}));
-    if (!response.ok || !result.ok) throw new Error("Telegram delivery failed");
-  });
 
-  const emailRequest = fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${env.RESEND_API_KEY}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: "Практика ИИ <onboarding@resend.dev>",
-      to: [env.LEAD_EMAIL],
-      subject: "Новая заявка с сайта Практика ИИ",
-      text: message,
-    }),
-  }).then(async (response) => {
-    if (!response.ok) throw new Error("Email delivery failed");
-  });
-
-  const results = await Promise.allSettled([telegramRequest, emailRequest]);
-  if (results.some((result) => result.status === "rejected")) {
-    return json({ error: "Не удалось отправить уведомление. Проверьте настройки Telegram и Resend." }, 502);
+    return json({ ok: true });
+  } catch (error) {
+    console.error("Email request failed:", error);
+    return json({ error: "Ошибка соединения с почтовым сервисом." }, 502);
   }
-
-  return json({ ok: true });
 }
