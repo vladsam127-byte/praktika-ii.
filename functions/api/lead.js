@@ -63,4 +63,4 @@ export async function onRequestPost({ request, env }) {
     console.error("Email request failed:", error);
     return json({ error: "Ошибка соединения с почтовым сервисом." }, 502);
   }
-}
+}// Обновление отправки заявок
