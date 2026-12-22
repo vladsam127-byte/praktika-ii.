@@ -1,3 +1,4 @@
+
 export async function onRequest(context) {
   const response = await context.next();
 
@@ -21,6 +22,11 @@ export async function onRequest(context) {
           ">
             <p>Самойленко Владислав Юрьевич</p>
             <p>ИНН 481402001449</p>
+            <p>
+              <a href="/oferta.html" style="color: #16834a; text-decoration: none;">
+                Публичная оферта
+              </a>
+            </p>
           </footer>
         `, { html: true });
       }
