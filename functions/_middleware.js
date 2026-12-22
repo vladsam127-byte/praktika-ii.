@@ -26,6 +26,10 @@ export async function onRequest(context) {
               <a href="/oferta.html" style="color: #16834a; text-decoration: none;">
                 Публичная оферта
               </a>
+              &nbsp; | &nbsp;
+              <a href="/privacy.html" style="color: #16834a; text-decoration: none;">
+                Политика обработки персональных данных
+              </a>
             </p>
           </footer>
         `, { html: true });
