@@ -1,0 +1,23 @@
+name: Daily VK community post
+
+on:
+  schedule:
+    # 10:00 Moscow time (UTC+3 in winter)
+    - cron: "0 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Publish daily post to VK
+        env:
+          VK_GROUP_TOKEN: ${{ secrets.VK_GROUP_TOKEN }}
+          VK_GROUP_ID: ${{ secrets.VK_GROUP_ID }}
+        run: node .github/scripts/publish-vk.mjs
