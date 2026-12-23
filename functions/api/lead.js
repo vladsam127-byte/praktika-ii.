@@ -27,6 +27,10 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "Заполните имя и контакт для связи." }, 400);
   }
 
+  if (body.consent !== "on") {
+    return json({ error: "Подтвердите согласие на обработку персональных данных." }, 400);
+  }
+
   if (!env.RESEND_API_KEY || !env.LEAD_EMAIL) {
     return json({ error: "Не настроены почтовые параметры Cloudflare." }, 500);
   }
