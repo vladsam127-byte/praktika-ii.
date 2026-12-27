@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111211">
+  <title>Разработка сайтов для бизнеса — Практика ИИ</title>
+  <meta name="description" content="Создание современных адаптивных сайтов для малого бизнеса: лендинги, сайты услуг и компаний. Портфолио, цены и заявка на разработку.">
+  <link rel="stylesheet" href="/portal.css">
+  <style>
+    .portfolio-hero{padding:76px 0 62px;position:relative;overflow:hidden}
+    .portfolio-hero:after{content:"";position:absolute;width:360px;height:360px;border:1px solid #c9f45a33;border-radius:50%;right:-130px;top:20px;box-shadow:0 0 0 45px #c9f45a08,0 0 0 90px #c9f45a05;pointer-events:none}
+    .portfolio-hero>*{position:relative;z-index:1}
+    .kicker{display:inline-flex;gap:9px;align-items:center;color:var(--lime);font-size:10px;letter-spacing:.16em;font-weight:800}
+    .kicker:before{content:"";width:24px;height:1px;background:var(--lime)}
+    .hero-title{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-.075em;max-width:850px;margin:22px 0}
+    .hero-title span{color:var(--lime)}
+    .hero-copy{max-width:650px;color:var(--muted);font-size:15px;line-height:1.85}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:52px;max-width:760px}
+    .stat{border-top:1px solid var(--line);padding-top:15px}.stat strong{display:block;font-size:23px;letter-spacing:-.05em}.stat span{display:block;color:var(--muted);font-size:11px;margin-top:5px}
+    .project{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:center;padding:24px;border:1px solid var(--line);background:linear-gradient(135deg,#1c2018,#171816);margin-top:24px}
+    .project-art{min-height:250px;border:1px solid #ffffff20;background:#10120f;padding:16px;display:flex;align-items:center;justify-content:center}
+    .browser{width:100%;max-width:430px;border:1px solid #ffffff24;background:#171a16;box-shadow:0 18px 55px #0008}
+    .browser-bar{height:24px;border-bottom:1px solid #ffffff20;display:flex;align-items:center;gap:5px;padding:0 9px}.browser-bar i{width:5px;height:5px;border-radius:50%;background:#777}
+    .browser-content{padding:20px}.browser-brand{font-size:9px;color:#c9f45a;letter-spacing:.12em}.browser-heading{font-size:25px;line-height:1.05;letter-spacing:-.06em;margin:22px 0 10px}.browser-lines{height:5px;background:#ffffff20;width:75%;margin:7px 0}.browser-lines.short{width:48%}.browser-cta{width:82px;height:19px;background:#c9f45a;margin-top:18px}
+    .project h3{font-size:25px;letter-spacing:-.05em;margin:12px 0}.project p{color:var(--muted);font-size:12px;line-height:1.8}.tag{display:inline-block;border:1px solid var(--line);padding:6px 9px;color:#c9cfc0;font-size:9px;letter-spacing:.08em;margin:4px 4px 0 0}
+    .price{font-size:28px;font-weight:800;letter-spacing:-.05em;margin:14px 0}.price small{font-size:11px;color:var(--muted);font-weight:400;letter-spacing:0}
+    .steps{counter-reset:step}.step{display:flex;gap:15px;padding:18px 0;border-top:1px solid var(--line)}.step:before{counter-increment:step;content:"0" counter(step);color:var(--lime);font-size:12px;font-weight:800}.step h3{margin:0 0 5px;font-size:15px}.step p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-grid .full{grid-column:1/-1}.consent{display:flex;gap:9px;align-items:flex-start;color:var(--muted);font-size:11px;line-height:1.6;margin:10px 0 15px}.consent input{width:auto;margin:2px 0 0;accent-color:var(--lime)}
+    .status{font-size:12px;line-height:1.6;margin-top:12px}.status.error{color:#ff9a8c}.status.success{color:var(--lime)}
+    @media(max-width:720px){.portfolio-hero{padding:52px 0 42px}.stats{grid-template-columns:1fr 1fr}.project{grid-template-columns:1fr;padding:16px}.project-art{min-height:205px}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}}
+  </style>
+</head>
+<body>
+<header class="head"><div class="wrap headin"><a class="brand" href="/">практика<span>ии</span></a><nav class="nav"><a href="/">Главная</a><a href="/courses.html#courses">Курсы</a><a href="/platform.html">ИИ-платформа</a><a href="/websites.html">Разработка сайтов</a></nav></div></header>
+<main class="wrap">
+  <section class="portfolio-hero">
+    <div class="kicker">САЙТЫ ДЛЯ МАЛОГО БИЗНЕСА</div>
+    <h1 class="hero-title">Ваш бизнес.<br><span>Сильный сайт.</span></h1>
+    <p class="hero-copy">Создаём понятные, современные и адаптивные сайты, которые помогают представить услуги, показать преимущества компании и получать обращения от клиентов.</p>
+    <div class="hero-actions"><a class="btn" href="#request">Обсудить мой сайт →</a><a class="btn alt" href="#projects">Посмотреть работу</a></div>
+    <div class="stats"><div class="stat"><strong>от 10 000 ₽</strong><span>стоимость лендинга</span></div><div class="stat"><strong>Mobile first</strong><span>адаптация под смартфоны</span></div><div class="stat"><strong>Под ключ</strong><span>от структуры до публикации</span></div></div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="eyebrow">ПОРТФОЛИО</div><h2>Проекты и примеры</h2>
+    <p class="lead">Показываем реальные разработки и демонстрационные концепции отдельно — без выдуманных кейсов и отзывов.</p>
+    <article class="project">
+      <div class="project-art"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content"><div class="browser-brand">ПРАКТИКА ИИ</div><div class="browser-heading">Не только изучать ИИ.<br>Пробовать и применять.</div><div class="browser-lines"></div><div class="browser-lines short"></div><div class="browser-cta"></div></div></div></div>
+      <div><div class="meta">01 · ДЕЙСТВУЮЩИЙ ПРОЕКТ</div><h3>Практика ИИ</h3><p>Образовательный веб-проект с каталогом курсов, ИИ-инструментами, статьями и практическими заданиями. Адаптивная версия для компьютеров и смартфонов.</p><span class="tag">Образование</span><span class="tag">Адаптивный сайт</span><span class="tag">ИИ-инструменты</span><p><a class="btn" href="https://praktika-ii.pages.dev/" target="_blank" rel="noopener">Открыть сайт ↗</a></p></div>
+    </article>
+    <article class="project">
+      <div class="project-art"><div class="browser"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-content"><div class="browser-brand">АРХИТЕКТУРА · РЕМОНТ · ДИЗАЙН</div><div class="browser-heading">Пространство,<br>в котором удобно.</div><div class="browser-lines"></div><div class="browser-lines short"></div><div class="browser-cta"></div></div></div></div>
+      <div><div class="meta">02 · ДЕМО-КОНЦЕПЦИЯ</div><h3>Сайт для строительной компании</h3><p>Концепция главной страницы для компании в сфере ремонта и строительства: презентация услуг, этапы работы, преимущества и быстрые способы связи. Демонстрационный макет, не опубликованный коммерческий проект.</p><span class="tag">Строительство</span><span class="tag">Услуги</span><span class="tag">Дизайн-концепт</span></div>
+    </article>
+  </section>
+
+  <section class="section" id="services">
+    <div class="eyebrow">ЧТО МЫ ДЕЛАЕМ</div><h2>Сайт под вашу задачу</h2><div class="grid">
+      <article class="card"><div class="meta">01 · СТАРТ</div><h3>Сайт-визитка / лендинг</h3><p>Одна страница с описанием бизнеса, услугами, преимуществами, контактами и формой заявки.</p><div class="price">10 000 ₽ <small>от</small></div></article>
+      <article class="card"><div class="meta">02 · РАЗВИТИЕ</div><h3>Сайт компании</h3><p>Несколько страниц: о компании, услуги, проекты, контакты и полезная информация.</p><div class="price">15 000 ₽ <small>от</small></div></article>
+      <article class="card"><div class="meta">03 · ДОРАБОТКА</div><h3>Улучшение сайта</h3><p>Обновление дизайна, мобильной версии, структуры и отдельных блоков существующего сайта.</p><div class="price">3 000 ₽ <small>от</small></div></article>
+    </div><p class="note">Итоговая стоимость зависит от объёма, количества страниц и необходимых функций. Домен, хостинг, сложные интеграции и дополнительные материалы рассчитываются отдельно.</p>
+  </section>
+
+  <section class="section">
+    <div class="eyebrow">ПОНЯТНЫЙ ПРОЦЕСС</div><h2>От идеи до готового сайта</h2><div class="steps">
+      <div class="step"><div><h3>Обсуждаем задачу</h3><p>Вы рассказываете о компании, клиентах и целях сайта.</p></div></div>
+      <div class="step"><div><h3>Согласовываем структуру и цену</h3><p>Фиксируем страницы, функции, сроки и стоимость до начала разработки.</p></div></div>
+      <div class="step"><div><h3>Создаём и показываем результат</h3><p>Готовим дизайн и адаптивную версию, собираем ваши замечания.</p></div></div>
+      <div class="step"><div><h3>Публикуем сайт</h3><p>После согласования размещаем готовый проект на выбранном хостинге.</p></div></div>
+    </div>
+  </section>
+
+  <section class="section" id="request">
+    <div class="eyebrow">ОБСУДИМ ВАШ ПРОЕКТ</div><h2>Расскажите, какой сайт нужен</h2><p class="lead">Оставьте контакты и коротко опишите задачу. Мы свяжемся с вами, уточним детали и подготовим предложение.</p>
+    <form class="panel" id="siteRequest">
+      <div class="form-grid">
+        <label>Ваше имя<input name="name" required maxlength="120" placeholder="Как к вам обращаться"></label>
+        <label>Телефон или другой контакт<input name="contact" required maxlength="200" placeholder="+7… или Telegram"></label>
+        <label class="full">Что нужно сделать?<textarea name="description" required maxlength="160" placeholder="Например: сайт для автосервиса, 4 раздела, нужна форма записи"></textarea></label>
+      </div>
+      <label class="consent"><input type="checkbox" name="consent" required><span>Согласен(на) на обработку персональных данных в соответствии с <a href="/privacy.html" target="_blank" rel="noopener"><u>политикой конфиденциальности</u></a>.</span></label>
+      <button class="btn" type="submit" id="sendRequest">Отправить заявку →</button>
+      <div class="status" id="formStatus" aria-live="polite"></div>
+      <p class="note">Отправка работает через почтовый обработчик сайта. Если почтовые параметры ещё не настроены в Cloudflare, форма сообщит об этом.</p>
+    </form>
+  </section>
+</main>
+<footer class="foot"><div class="wrap footin"><span>© Практика ИИ</span><span>Разработка сайтов для бизнеса</span><span><a href="/privacy.html">Конфиденциальность</a></span></div></footer>
+<script src="/websites.js"></script>
+</body></html>
