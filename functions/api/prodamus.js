@@ -1,9 +1,9 @@
 // Praktika AI: payment integration. Disabled until explicitly configured.
-// Paid PDFs belong in a private R2 bucket, never in the public repository.
+// Paid PDFs belong in a private KV namespace, never in the public repository.
 const FORM = "https://praktika-ii.payform.ru/";
 const PRODUCTS = Object.freeze({
-  clients: { title: "Первые 5 клиентов с помощью ИИ", file: "pervye_5_klientov_commercial_edition.pdf", kopecks: 49000 },
-  prompts: { title: "100 промптов для ChatGPT", file: "100_prompts_chatgpt_praktika_ii.pdf", kopecks: 49000 }
+  clients: { title: "Первые 5 клиентов с помощью ИИ", file: "pervye_5_klientov_commercial_edition.pdf", kopecks: 49000, size: 2879197, sha256: "651896a325dd22b7227ad8c12a87f32910dd4d59aab2dcb7c632241b226f3d21" },
+  prompts: { title: "100 промптов для ChatGPT", file: "100_prompts_chatgpt_praktika_ii.pdf", kopecks: 49000, size: 162693, sha256: "d2c66e09b77d40cc07345f6a7c42477bba8a8a4532a3596feb8eaef045314235" }
 });
 const SCHEMA = `CREATE TABLE IF NOT EXISTS prodamus_orders (
   id TEXT PRIMARY KEY, sku TEXT NOT NULL, kopecks INTEGER NOT NULL,
@@ -19,7 +19,7 @@ const validEmail = s => typeof s === "string" && s.length <= 254 && /^[^\s@<>]+@
 const own = (o,k) => Object.prototype.hasOwnProperty.call(o,k);
 function product(sku){ return own(PRODUCTS,sku) ? PRODUCTS[sku] : null; }
 function ready(e) {
-  return e.PAYMENTS_ENABLED === "true" && e.PRODAMUS_SECRET && e.PRODAMUS_SYS &&
+  return e.PAYMENTS_ENABLED === "true" && !e.PDF_UPLOAD_TOKEN && e.PRODAMUS_SECRET && e.PRODAMUS_SYS &&
     e.PAYMENTS_DB && e.PAID_PDFS && e.RESEND_API_KEY && e.PAYMENT_FROM;
 }
 async function db(e, sql, ...args){ return e.PAYMENTS_DB.prepare(sql).bind(...args); }
@@ -90,10 +90,9 @@ function page(title,body){
 async function checkout(e,request,sku) {
   const p=product(sku); if(!p) return reply("Unknown product",404);
   if(!ready(e)) return reply("Продажи пока недоступны",503);
-  // No checkout links until both private assets and orders database are accessible.
+  // No checkout until both private assets and orders database are accessible.
   for(const item of Object.values(PRODUCTS)){
-    const obj=await e.PAID_PDFS.head(item.file);
-    if(!obj || obj.size<100 || obj.size>10*1024*1024) return reply("Продажи пока недоступны",503);
+    if(!await validAsset(e,item)) return reply("Продажи пока недоступны",503);
   }
   await setup(e);
   const id=crypto.randomUUID();
@@ -152,10 +151,8 @@ async function fulfill(e,request){
   if(row.sent_at) return reply("success");
   // Resend's idempotency window is 24h. Do not retry an uncertain delivery after 23h.
   if(row.attempt_at && now-row.attempt_at>=23*3600000) return reply("Manual reconciliation required",503);
-  const file=await e.PAID_PDFS.get(p.file);
-  if(!file || file.size>10*1024*1024) return reply("Asset unavailable",503);
-  const attachment=await file.arrayBuffer();
-  if(new TextDecoder().decode(attachment.slice(0,5))!=="%PDF-") return reply("Invalid asset",503);
+  const attachment=await validAsset(e,p);
+  if(!attachment) return reply("Asset unavailable",503);
   await (await db(e,"UPDATE prodamus_orders SET attempt_at=COALESCE(attempt_at,?) WHERE id=? AND sent_at IS NULL",now,id)).run();
   const send=await fetch("https://api.resend.com/emails",{method:"POST",
     headers:{"Authorization":"Bearer "+e.RESEND_API_KEY,"Content-Type":"application/json","Idempotency-Key":"prodamus/"+id},
@@ -168,6 +165,45 @@ async function fulfill(e,request){
   await (await db(e,"UPDATE prodamus_orders SET sent_at=COALESCE(sent_at,?),message_id=COALESCE(message_id,?) WHERE id=?",Date.now(),result.id,id)).run();
   return reply("success");
 }
+async function sha256(bytes){
+  const digest=await crypto.subtle.digest("SHA-256",bytes);
+  return Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+}
+async function hasMarker(e,p){
+  return await e.PAID_PDFS.get("verified:"+p.file)===p.sha256;
+}
+async function validAsset(e,p){
+  if(!await hasMarker(e,p)) return null;
+  const bytes=await e.PAID_PDFS.get(p.file,"arrayBuffer");
+  if(!bytes || bytes.byteLength!==p.size || await sha256(bytes)!==p.sha256) return null;
+  return bytes;
+}
+async function verifyUploadToken(input,secret){
+  if(typeof input!=="string"||input.length>256) return false;
+  const a=await sha256(encoder.encode(input));
+  const b=await sha256(encoder.encode(secret));
+  let diff=0; for(let i=0;i<64;i++) diff|=a.charCodeAt(i)^b.charCodeAt(i);
+  return diff===0;
+}
+// Temporary setup only. Requires a separate secret; no downloads or public asset links.
+async function uploadPDF(e,request,url){
+  if(e.PAYMENTS_ENABLED==="true"||typeof e.PDF_UPLOAD_TOKEN!=="string"||e.PDF_UPLOAD_TOKEN.length<24||!e.PAID_PDFS) return reply("Not found",404);
+  if(request.method==="GET")return page("Загрузка платных PDF",`<p>Для владельца сайта. Оплата отключена во время настройки.</p><form method="post" enctype="multipart/form-data" action="/api/prodamus?mode=upload"><label>Код загрузки <input type="password" name="token" required autocomplete="off"></label><label>Продукт <select name="sku"><option value="clients">Первые 5 клиентов с помощью ИИ</option><option value="prompts">100 промптов для ChatGPT</option></select></label><label>PDF <input type="file" name="pdf" accept="application/pdf,.pdf" required></label><button>Загрузить PDF</button></form>`);
+  if(request.method!=="POST") return reply("Method not allowed",405);
+  if(request.headers.get("origin")!==url.origin) return reply("Invalid origin",403);
+  const length=Number(request.headers.get("content-length"));
+  if(!length||length>4*1024*1024) return reply("Invalid size",413);
+  const f=await request.formData();
+  if(!await verifyUploadToken(f.get("token"),e.PDF_UPLOAD_TOKEN))return reply("Неверный код загрузки",403);
+  const p=product(f.get("sku")),file=f.get("pdf");
+  if(!p||!file||typeof file.arrayBuffer!=="function"||file.size!==p.size)return reply("Выбран не тот PDF или файл изменился",400);
+  const bytes=await file.arrayBuffer();
+  if(await sha256(bytes)!==p.sha256)return reply("Файл не совпадает с утверждённым PDF",400);
+  if(await validAsset(e,p))return page("Файл уже загружен","<p>Материал сохранён.</p><a href='/api/prodamus?mode=upload'>Назад</a>");
+  await e.PAID_PDFS.put(p.file,bytes);
+  await e.PAID_PDFS.put("verified:"+p.file,p.sha256);
+  return page("PDF сохранён","<p>Файл загружен в закрытое хранилище.</p><a href='/api/prodamus?mode=upload'>Загрузить второй PDF</a>");
+}
 function catalogScript(){
   // Exact aria-label matching preserves the four other courses and the lead form.
   return `(()=>{const items=${JSON.stringify(Object.entries(PRODUCTS).map(([sku,p])=>({sku,title:p.title})))};const patch=()=>{for(const {sku,title} of items){const a=[...document.querySelectorAll('a')].find(x=>x.getAttribute('aria-label')==='Оставить заявку: '+title);if(!a)continue;const b=a.cloneNode(true);b.href='/api/prodamus?product='+encodeURIComponent(sku);b.setAttribute('aria-label','Купить: '+title+' — 490 ₽');b.title='Купить PDF за 490 ₽';const label=a.parentElement?.querySelector('.price-label');if(label)label.textContent='КУПИТЬ PDF';a.replaceWith(b)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',patch);patch();const observer=new MutationObserver(patch);observer.observe(document.body,{childList:true,subtree:true});setTimeout(()=>observer.disconnect(),15000)})();`;
@@ -175,9 +211,10 @@ function catalogScript(){
 export async function onRequest({request,env}){
   const url=new URL(request.url),mode=url.searchParams.get("mode");
   try{
+    if(mode==="upload")return await uploadPDF(env,request,url);
     if(request.method==="GET"&&mode==="catalog"){
       let enabled=Boolean(ready(env));
-      if(enabled){for(const p of Object.values(PRODUCTS)){if(!await env.PAID_PDFS.head(p.file))enabled=false}}
+      if(enabled){for(const p of Object.values(PRODUCTS)){if(!await hasMarker(env,p))enabled=false}}
       return reply(enabled?catalogScript():"",200,"application/javascript; charset=utf-8");
     }
     if(request.method==="GET"&&mode==="success")return page("Спасибо за покупку!","<p>Если платёж подтверждён Продамусом, PDF поступит на почту, которую вы указали при оплате. Проверьте также папку «Спам».</p><p><a href='/courses#courses'>Вернуться к курсам</a></p>");
