@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<title>Автосервис — демонстрационный сайт | Практика ИИ</title>
+<meta name="description" content="Демонстрационная концепция сайта автосервиса: услуги, преимущества, этапы обслуживания и запись на консультацию.">
+<style>
+:root{--bg:#101113;--panel:#191b1f;--line:#34373d;--text:#f4f4f2;--muted:#aeb2b9;--accent:#f2b544;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#101113ed;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:18px;font-weight:900;letter-spacing:.08em}.brand span{color:var(--accent)}nav{display:flex;gap:24px;color:#c6c8cc;font-size:13px}nav a:hover{color:var(--accent)}
+.hero{min-height:570px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px;padding:70px 0}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.2em;font-weight:bold}.hero h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.06em;margin:20px 0}.hero h1 span{color:var(--accent)}.hero p{max-width:560px;color:var(--muted);font-size:16px;line-height:1.8}.btn{display:inline-flex;padding:15px 20px;background:var(--accent);color:#161616;font-weight:bold;font-size:12px;margin-top:16px}.visual{min-height:360px;border:1px solid var(--line);background:radial-gradient(ellipse at 55% 48%,#555a60 0,#272a2e 35%,#17191c 70%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}.car{width:88%;height:130px;border-radius:90px 110px 38px 38px;background:linear-gradient(170deg,#777e85,#272b31 55%,#121416);transform:skewX(-8deg);box-shadow:0 40px 45px #0009;position:relative}.car:before{content:"";position:absolute;left:23%;top:-54px;width:48%;height:78px;background:linear-gradient(140deg,#626b74,#20252b);border-radius:80px 90px 5px 5px;transform:skewX(8deg)}.car:after{content:"";position:absolute;left:10%;right:10%;bottom:-20px;height:40px;border-radius:50%;border:12px solid #111;background:#555}.light{position:absolute;right:8%;top:38%;width:25px;height:12px;background:var(--accent);filter:blur(3px)}.visual small{position:absolute;bottom:18px;left:20px;color:#d9dadd;letter-spacing:.18em;font-size:9px}
+.strip{border-block:1px solid var(--line);padding:20px 0;color:#c6c8cc;font-size:12px;letter-spacing:.12em}.strip .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+section.content{padding:74px 0;border-bottom:1px solid var(--line)}h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.05em;margin:12px 0 18px}.intro{color:var(--muted);line-height:1.8;max-width:680px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}.card{background:var(--panel);border:1px solid var(--line);padding:24px;min-height:180px}.num{color:var(--accent);font-size:11px;letter-spacing:.15em}.card h3{font-size:19px;margin:18px 0 8px}.card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.step{border-top:2px solid var(--accent);padding:18px 0}.step b{font-size:12px;color:var(--accent)}.step h3{font-size:16px}.step p{font-size:12px;line-height:1.7;color:var(--muted)}
+.cta{background:linear-gradient(120deg,#24272c,#17191d);padding:38px;border:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:25px}.cta p{color:var(--muted);line-height:1.7;max-width:560px}.disclaimer{color:#858990;font-size:10px;line-height:1.6;margin-top:20px}
+footer{padding:28px 0;color:#858990;font-size:11px}.foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 32px))}.nav{height:auto;min-height:66px;align-items:flex-start;flex-direction:column;padding:14px 0;gap:10px}nav{gap:16px;overflow:auto;width:100%;white-space:nowrap}.hero{grid-template-columns:1fr;padding:50px 0}.visual{min-height:250px}.cards{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.cta{padding:24px;display:block}.strip .wrap{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">GARAGE<span>/</span>PRO</a><nav><a href="#services">Услуги</a><a href="#about">О сервисе</a><a href="#steps">Как работаем</a><a href="#contact">Контакты</a></nav></div></header>
+<main>
+<section class="wrap hero"><div><div class="eyebrow">ДЕМОНСТРАЦИОННЫЙ МАКЕТ САЙТА</div><h1>Автомобиль<br>в надёжных <span>руках.</span></h1><p>Концепция сайта современного автосервиса. Понятно рассказываем об услугах, показываем подход к работе и помогаем клиенту быстро связаться с мастерской.</p><a class="btn" href="#contact">ОБСУДИТЬ ПОХОЖИЙ САЙТ →</a></div><div class="visual" aria-label="Стилизованная иллюстрация автомобиля"><div class="car"></div><i class="light"></i><small>ТЕХНИЧЕСКОЕ ОБСЛУЖИВАНИЕ · ДИАГНОСТИКА · РЕМОНТ</small></div></section>
+<div class="strip"><div class="wrap"><span>ТОЧНАЯ ДИАГНОСТИКА</span><span>ПОНЯТНЫЙ ПЛАН РАБОТ</span><span>СОГЛАСОВАНИЕ ДО РЕМОНТА</span></div></div>
+<section class="content" id="services"><div class="wrap"><div class="eyebrow">НАПРАВЛЕНИЯ РАБОТ</div><h2>Всё важное для вашего автомобиля</h2><p class="intro">Пример структуры услуг. Перечень, цены и специализацию можно заменить на реальные данные конкретного автосервиса.</p><div class="cards">
+<article class="card"><div class="num">01 / ДИАГНОСТИКА</div><h3>Поиск неисправностей</h3><p>Проверка основных систем автомобиля и объяснение результатов простым языком.</p></article>
+<article class="card"><div class="num">02 / ОБСЛУЖИВАНИЕ</div><h3>Плановое ТО</h3><p>Замена технических жидкостей, фильтров и расходных материалов по регламенту.</p></article>
+<article class="card"><div class="num">03 / РЕМОНТ</div><h3>Ремонт узлов и агрегатов</h3><p>Согласование перечня работ и ориентировочной стоимости до начала ремонта.</p></article>
+</div></div></section>
+<section class="content" id="about"><div class="wrap"><div class="eyebrow">ПОДХОД К РАБОТЕ</div><h2>Без лишних обещаний — по делу</h2><p class="intro">Хорошая страница автосервиса должна отвечать на вопросы клиента: с чем работает мастерская, как проходит диагностика, когда согласовывается цена и как записаться. Этот макет показывает такую структуру без вымышленных отзывов, адресов и гарантий.</p></div></section>
+<section class="content" id="steps"><div class="wrap"><div class="eyebrow">ПРОЗРАЧНЫЙ ПРОЦЕСС</div><h2>Понятные этапы обслуживания</h2><div class="steps">
+<div class="step"><b>ШАГ 01</b><h3>Заявка</h3><p>Клиент описывает проблему и выбирает удобный способ связи.</p></div>
+<div class="step"><b>ШАГ 02</b><h3>Диагностика</h3><p>Мастер проверяет автомобиль и объясняет, что обнаружено.</p></div>
+<div class="step"><b>ШАГ 03</b><h3>Согласование</h3><p>Клиент получает список работ и стоимость до начала ремонта.</p></div>
+<div class="step"><b>ШАГ 04</b><h3>Результат</h3><p>После выполнения работ клиент получает информацию о проделанном обслуживании.</p></div>
+</div></div></section>
+<section class="content" id="contact"><div class="wrap"><div class="cta"><div><div class="eyebrow">НУЖЕН САЙТ ДЛЯ ВАШЕГО БИЗНЕСА?</div><h2>Сделаем понятную презентацию ваших услуг</h2><p>Это демонстрационный пример. Для реального проекта добавим название компании, фотографии, адрес, контакты, реальные услуги и рабочую форму заявки.</p></div><a class="btn" href="/websites.html#request">ЗАКАЗАТЬ ПОХОЖИЙ САЙТ →</a></div><p class="disclaimer">GARAGE/PRO — условное название демонстрационного макета. Это не действующий автосервис и не отзыв клиента. Цены, адрес и контакты намеренно не указаны.</p></div></section>
+</main>
+<footer><div class="wrap foot"><span>Демонстрационный проект · Практика ИИ</span><a href="/websites.html">← Вернуться в портфолио</a></div></footer>
+</body></html>
