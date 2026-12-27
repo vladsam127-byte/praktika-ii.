@@ -29,7 +29,8 @@ export async function onRequestPost({request,env}) {
   try {
     const result = await env.AI.run(MODEL, {
       messages: [{role:"system",content:system},...messages],
-      max_tokens: 1100,
+      // Increased from 1100 to 2400 to reduce premature cut-offs on longer answers.
+      max_tokens: 2400,
       temperature: 0.55
     });
     const reply = result?.response || result?.choices?.[0]?.message?.content || result?.output_text;
