@@ -35,7 +35,7 @@ function setupWebsiteAnalyticsConsent() {
   const panel = document.createElement("aside");
   panel.setAttribute("aria-label", "Настройки аналитики");
   panel.style.cssText = "max-width:760px;margin:12px auto;padding:16px;border:1px solid #536044;border-radius:12px;background:#1c2018;color:#f0f3ea;font-size:13px;line-height:1.55";
-  panel.innerHTML = '<p style="margin:0 0 12px">Разрешить Яндекс Метрике собирать статистику посещений и успешных заявок? Сервис может использовать cookie и технические данные устройства. Имя, контакты и текст заявки в цель не передаются. Можно отказаться — форма продолжит работать.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-analytics="allow">Разрешить</button><button type="button" class="btn alt" data-analytics="deny">Отказаться</button></div>';
+  panel.innerHTML = '<p style="margin:0 0 12px">Разрешить Яндекс Метрике собирать статистику посещений и успешных заявок? Сервис может использовать cookie и технические данные устройства. Имя, контакты и текст заявки в цель не передаются. Можно отказаться — форма продолжит работать. <a href="/privacy" style="color:inherit;text-decoration:underline">Подробнее</a>.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn" data-analytics="allow">Разрешить</button><button type="button" class="btn alt" data-analytics="deny">Отказаться</button></div>';
   const header = document.querySelector("header");
   if (!header) return;
   header.after(panel);
@@ -46,11 +46,20 @@ function setupWebsiteAnalyticsConsent() {
     const choice = event.target.closest("[data-analytics]");
     if (!choice) return;
     const allowed = choice.dataset.analytics === "allow";
-    try { localStorage.setItem(WEBSITE_METRIKA_CONSENT, allowed ? "allow" : "deny"); } catch (_) {}
+    let saved = false;
+    try {
+      localStorage.setItem(WEBSITE_METRIKA_CONSENT, allowed ? "allow" : "deny");
+      saved = true;
+    } catch (_) {
+      if (!allowed) {
+        try { localStorage.removeItem(WEBSITE_METRIKA_CONSENT); saved = true; } catch (_) {}
+      }
+    }
     if (!allowed && websiteAnalyticsStarted) {
       websiteAnalyticsAllowed = false;
       try { window.ym(WEBSITE_METRIKA_ID, "destruct"); } catch (_) {}
-      location.reload();
+      if (saved) { location.reload(); return; }
+      panel.querySelector("p").textContent = "Статистика отключена для этой страницы. Браузер не позволил сохранить отказ: при следующем посещении проверьте настройки аналитики.";
       return;
     }
     websiteAnalyticsAllowed = allowed;
