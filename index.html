@@ -5,43 +5,49 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#111211">
   <title>Практика ИИ — студия цифровых решений для бизнеса</title>
-  <meta name="description" content="Создание сайтов для бизнеса под ключ, интернет-магазины, ИИ-ассистенты, автоматизация, настройка рекламы и поддержка сайтов. Практика ИИ — студия цифровых решений.">
+  <meta name="description" content="Практика ИИ — студия цифровых решений для бизнеса. Создание сайтов и интернет-магазинов, ИИ-ассистенты, автоматизация, реклама и поддержка сайтов.">
   <link rel="stylesheet" href="/portal.css">
   <style>
-    .studio-hero{padding:76px 0 56px;position:relative;overflow:hidden}
+    .studio-hero{padding:76px 0 58px;position:relative;overflow:hidden}
     .studio-hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid #c9f45a30;border-radius:50%;right:-190px;top:15px;box-shadow:0 0 0 55px #c9f45a08,0 0 0 110px #c9f45a05;pointer-events:none}
     .studio-hero>*{position:relative;z-index:1}
-    .studio-kicker{color:var(--lime);font-size:11px;letter-spacing:.18em;font-weight:800}
+    .studio-kicker{display:flex;align-items:center;gap:10px;color:var(--lime);font-size:11px;letter-spacing:.18em;font-weight:800}
+    .studio-kicker:before{content:"";width:25px;height:1px;background:var(--lime)}
     .studio-title{font-size:clamp(38px,7vw,76px);line-height:1.02;letter-spacing:-.065em;max-width:950px;margin:22px 0}
     .studio-copy{max-width:700px;color:var(--muted);font-size:16px;line-height:1.8}
     .studio-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
     .service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:25px}
-    .service{border:1px solid var(--line);background:var(--panel);padding:22px;min-height:145px}
+    .service{display:block;border:1px solid var(--line);background:var(--panel);padding:22px;min-height:145px;transition:border-color .2s,transform .2s}
+    .service:hover{border-color:var(--lime);transform:translateY(-2px)}
     .service .num{color:var(--lime);font-size:10px;letter-spacing:.14em}
     .service h3{font-size:19px;margin:16px 0 7px;letter-spacing:-.04em}
     .service p{color:var(--muted);font-size:12px;line-height:1.7;margin:0}
     .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
     .work{border:1px solid var(--line);background:var(--panel);overflow:hidden}
-    .work-visual{min-height:170px;padding:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#20251b,#111411)}
+    .work-visual{min-height:185px;padding:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#20251b,#111411)}
     .mock{width:88%;max-width:420px;border:1px solid #ffffff30;background:#171a16;padding:17px;box-shadow:0 14px 35px #0007}
     .mock small{color:var(--lime);font-size:9px;letter-spacing:.14em}
     .mock strong{display:block;font-size:clamp(18px,3vw,27px);line-height:1.08;letter-spacing:-.05em;margin:15px 0}
-    .mock i{display:block;width:70%;height:4px;background:#ffffff25;margin:6px 0}
-    .mock i:last-child{width:42%}
+    .mock i{display:block;width:70%;height:4px;background:#ffffff25;margin:6px 0}.mock i:last-child{width:42%}
     .work-body{padding:19px}.work-body h3{margin:0 0 8px;font-size:18px}.work-body p{margin:0;color:var(--muted);font-size:12px;line-height:1.7}
-    .work-link{display:inline-block;margin-top:14px;color:var(--lime);font-size:12px;font-weight:700}
+    .work-link{display:inline-block;margin-top:14px;color:var(--lime);font-size:12px;font-weight:750}
+    .work-label{display:inline-block;margin-bottom:10px;padding:5px 8px;border:1px solid #c9f45a55;border-radius:2px;color:var(--lime);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
     .education{display:grid;grid-template-columns:1.2fr auto;gap:20px;align-items:center;border:1px solid var(--line);padding:26px;background:linear-gradient(120deg,#1c2118,#151714);margin-top:22px}
     .education h3{font-size:23px;margin:0 0 8px}.education p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .contact-panel{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;border:1px solid #c9f45a55;background:linear-gradient(120deg,#1b2116,#151714);padding:25px;margin-top:22px}
+    .contact-panel h3{font-size:22px;margin:0 0 8px}.contact-panel p{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+    .contact-email{display:inline-block;color:var(--lime);margin-top:10px;font-size:13px}
     .studio-footer-nav{display:flex;gap:16px;flex-wrap:wrap}
-    @media(max-width:720px){.studio-hero{padding:50px 0 38px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid{grid-template-columns:1fr}.education{grid-template-columns:1fr}.studio-title{font-size:clamp(36px,11vw,56px)}}
+    .studio-footer-nav a:hover{color:var(--lime)}
+    @media(max-width:720px){.studio-hero{padding:50px 0 40px}.service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.work-grid{grid-template-columns:1fr}.education,.contact-panel{grid-template-columns:1fr}.studio-title{font-size:clamp(36px,10.5vw,56px)}}
     @media(max-width:420px){.service-grid{grid-template-columns:1fr}.service{min-height:0}}
   </style>
 </head>
 <body>
 <header class="head"><div class="wrap headin">
-  <a class="brand" href="/">практика<span>ии</span></a>
+  <a class="brand" href="/" aria-label="Практика ИИ — главная">практика<span>ии</span></a>
   <nav class="nav" aria-label="Основная навигация">
-    <a href="/">Главная</a><a href="#services">Услуги</a><a href="#portfolio">Наши работы</a><a href="/websites.html">Создание сайтов</a><a href="/courses.html#courses">Обучение ИИ</a><a href="/platform.html">ИИ-платформа</a>
+    <a href="/">Главная</a><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a><a href="/prices.html">Цены</a><a href="/courses.html#courses">Курсы</a><a href="#contacts">Контакты</a>
   </nav>
 </div></header>
 <main class="wrap">
@@ -58,35 +64,40 @@
   <section class="section" id="services">
     <div class="eyebrow">ЧЕМ МОЖЕМ ПОМОЧЬ</div><h2>Наши услуги</h2>
     <div class="service-grid">
-      <article class="service"><div class="num">01 / РАЗРАБОТКА</div><h3>Создание сайтов</h3><p>Лендинги, сайты компаний и проекты под задачи вашего бизнеса.</p></article>
-      <article class="service"><div class="num">02 / E-COMMERCE</div><h3>Интернет-магазины</h3><p>Каталог товаров, карточки, корзина и удобный путь к покупке.</p></article>
-      <article class="service"><div class="num">03 / ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</div><h3>ИИ-ассистенты</h3><p>Помощники для консультаций, работы с информацией и поддержки клиентов.</p></article>
-      <article class="service"><div class="num">04 / ЭФФЕКТИВНОСТЬ</div><h3>Автоматизация</h3><p>Упрощаем повторяющиеся процессы и связываем рабочие инструменты.</p></article>
-      <article class="service"><div class="num">05 / ПРОДВИЖЕНИЕ</div><h3>Настройка рекламы</h3><p>Помогаем подготовить сайт и рекламные кампании к привлечению клиентов.</p></article>
-      <article class="service"><div class="num">06 / СОПРОВОЖДЕНИЕ</div><h3>Поддержка сайтов</h3><p>Обновление контента, доработки, проверка и техническое сопровождение.</p></article>
+      <a class="service" href="/websites.html#request"><div class="num">01 / РАЗРАБОТКА</div><h3>Создание сайтов</h3><p>Лендинги, сайты компаний и проекты под задачи вашего бизнеса.</p></a>
+      <a class="service" href="/websites.html#request"><div class="num">02 / E-COMMERCE</div><h3>Интернет-магазины</h3><p>Каталог товаров, карточки, корзина и удобный путь к покупке.</p></a>
+      <a class="service" href="/websites.html#request"><div class="num">03 / ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</div><h3>ИИ-ассистенты</h3><p>Помощники для консультаций, работы с информацией и поддержки клиентов.</p></a>
+      <a class="service" href="/websites.html#request"><div class="num">04 / ЭФФЕКТИВНОСТЬ</div><h3>Автоматизация</h3><p>Упрощаем повторяющиеся процессы и связываем рабочие инструменты.</p></a>
+      <a class="service" href="/websites.html#request"><div class="num">05 / ПРОДВИЖЕНИЕ</div><h3>Настройка рекламы</h3><p>Помогаем подготовить сайт и рекламные кампании к привлечению клиентов.</p></a>
+      <a class="service" href="/websites.html#request"><div class="num">06 / СОПРОВОЖДЕНИЕ</div><h3>Поддержка сайтов</h3><p>Обновление контента, доработки, проверка и техническое сопровождение.</p></a>
     </div>
     <p class="note"><a href="/websites.html">Подробнее об услугах разработки сайтов и оставить заявку →</a></p>
   </section>
 
   <section class="section" id="portfolio">
     <div class="eyebrow">ПОРТФОЛИО</div><h2>Наши работы</h2>
-    <p class="lead">Посмотрите действующий проект и демонстрационные концепции. Демо-макеты отмечены отдельно.</p>
+    <p class="lead">Здесь представлены действующий проект и демонстрационные концепции. Макеты, которые не являются заказами клиентов, отмечены как демо.</p>
     <div class="work-grid">
-      <article class="work"><div class="work-visual"><div class="mock"><small>ПРАКТИКА ИИ</small><strong>Цифровые решения<br>и обучение</strong><i></i><i></i></div></div><div class="work-body"><h3>Практика ИИ</h3><p>Действующий проект: образовательные продукты, ИИ-платформа и инструменты для пользователей.</p><a class="work-link" href="https://praktika-ii.pages.dev/" target="_blank" rel="noopener">Открыть сайт ↗</a></div></article>
-      <article class="work"><div class="work-visual"><div class="mock"><small>СТРОИТЕЛЬСТВО / РЕМОНТ</small><strong>Пространство,<br>в котором удобно</strong><i></i><i></i></div></div><div class="work-body"><h3>Сайт строительной компании</h3><p>Демонстрационная концепция главной страницы для компании в сфере строительства и ремонта.</p><a class="work-link" href="/websites.html#projects">Смотреть описание ↗</a></div></article>
-      <article class="work"><div class="work-visual"><div class="mock"><small>ATELIER BEAUTY</small><strong>Красота —<br>в деталях</strong><i></i><i></i></div></div><div class="work-body"><h3>Сайт студии красоты</h3><p>Демо-сайт с услугами, блоком специалистов и сценарием записи.</p><a class="work-link" href="/demo-beauty.html">Открыть демо ↗</a></div></article>
-      <article class="work"><div class="work-visual"><div class="mock"><small>GARAGE / PRO</small><strong>Автомобиль<br>в надёжных руках</strong><i></i><i></i></div></div><div class="work-body"><h3>Сайт автосервиса</h3><p>Демо-концепция сайта с услугами, преимуществами и призывом к записи.</p><a class="work-link" href="/demo-autoservice.html">Открыть демо ↗</a></div></article>
+      <article class="work"><div class="work-visual"><div class="mock"><small>ПРАКТИКА ИИ</small><strong>Цифровые решения<br>и обучение</strong><i></i><i></i></div></div><div class="work-body"><span class="work-label">Действующий проект</span><h3>Практика ИИ</h3><p>Образовательный веб-проект с каталогом курсов, ИИ-платформой и инструментами для пользователей.</p><a class="work-link" href="https://praktika-ii.pages.dev/" target="_blank" rel="noopener">Открыть сайт ↗</a></div></article>
+      <article class="work"><div class="work-visual"><div class="mock"><small>СТРОИТЕЛЬСТВО / РЕМОНТ</small><strong>Пространство,<br>в котором удобно</strong><i></i><i></i></div></div><div class="work-body"><span class="work-label">Демо-концепция</span><h3>Сайт строительной компании</h3><p>Демонстрационная концепция главной страницы для компании в сфере строительства и ремонта.</p><a class="work-link" href="/websites.html#projects">Смотреть описание ↗</a></div></article>
+      <article class="work"><div class="work-visual"><div class="mock"><small>ATELIER BEAUTY</small><strong>Красота —<br>в деталях</strong><i></i><i></i></div></div><div class="work-body"><span class="work-label">Демо-сайт</span><h3>Сайт студии красоты</h3><p>Демонстрационный сайт с услугами, блоком специалистов и сценарием записи.</p><a class="work-link" href="/demo-beauty.html">Открыть демо ↗</a></div></article>
+      <article class="work"><div class="work-visual"><div class="mock"><small>GARAGE / PRO</small><strong>Автомобиль<br>в надёжных руках</strong><i></i><i></i></div></div><div class="work-body"><span class="work-label">Демо-сайт</span><h3>Сайт автосервиса</h3><p>Демонстрационная концепция сайта с услугами, преимуществами и призывом к записи.</p><a class="work-link" href="/demo-autoservice.html">Открыть демо ↗</a></div></article>
     </div>
     <div class="studio-actions"><a class="btn" href="/websites.html#projects">Все работы и примеры →</a></div>
   </section>
 
   <section class="section" id="education">
-    <div class="eyebrow">ОБРАЗОВАТЕЛЬНОЕ НАПРАВЛЕНИЕ</div><h2>Обучение нейросетям</h2>
-    <div class="education"><div><h3>Осваивайте ИИ на практике</h3><p>Практические курсы, инструкции и готовые решения для самостоятельного освоения ИИ. Сохраняем все существующие образовательные продукты и цифровые материалы проекта.</p></div><a class="btn" href="/courses.html#courses">Перейти в каталог курсов →</a></div>
+    <div class="eyebrow">ДОПОЛНИТЕЛЬНОЕ НАПРАВЛЕНИЕ</div><h2>Обучение нейросетям</h2>
+    <div class="education"><div><h3>Осваивайте ИИ на практике</h3><p>Практические курсы, инструкции и готовые решения для самостоятельного освоения ИИ. Все существующие курсы и цифровые продукты проекта остаются доступны.</p></div><a class="btn" href="/courses.html#courses">Перейти в каталог курсов →</a></div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="eyebrow">СВЯЖИТЕСЬ С НАМИ</div><h2>Обсудим вашу задачу</h2>
+    <div class="contact-panel"><div><h3>Расскажите, что нужно вашему бизнесу</h3><p>Оставьте заявку на разработку сайта или напишите нам на электронную почту. Уточним задачу, объём работ, сроки и стоимость до начала проекта.</p><a class="contact-email" href="mailto:vladsam127@gmail.com">vladsam127@gmail.com</a></div><a class="btn" href="/websites.html#request">Оставить заявку →</a></div>
   </section>
 </main>
 <footer class="foot"><div class="wrap footin">
   <span>© Практика ИИ</span><span>Студия цифровых решений для бизнеса</span>
-  <span class="studio-footer-nav"><a href="/courses.html#courses">Курсы</a><a href="/websites.html">Разработка сайтов</a><a href="/privacy.html">Конфиденциальность</a><a href="/oferta.html">Оферта</a></span>
+  <span class="studio-footer-nav"><a href="/websites.html">Разработка сайтов</a><a href="/prices.html">Цены</a><a href="/courses.html#courses">Курсы</a><a href="/privacy.html">Конфиденциальность</a><a href="/oferta.html">Оферта</a></span>
 </div></footer>
 </body></html>
